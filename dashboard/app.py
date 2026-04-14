@@ -437,7 +437,7 @@ with tab4:
     if st.session_state.alarm_history:
         st.subheader("📊 Alarm Statistics")
         alarm_df = pd.DataFrame(st.session_state.alarm_history)
-        by_eq = alarm_df.groupby("equipment").size().reset_index(columns=["count"])
+        by_eq = alarm_df.groupby("equipment").size().reset_index(name="count")
         by_eq.columns = ["Equipment", "Alarm Count"]
         fig_alm = px.bar(by_eq, x="Equipment", y="Alarm Count",
                          color="Alarm Count", color_continuous_scale="Reds",
